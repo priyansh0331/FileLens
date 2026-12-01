@@ -1,0 +1,12 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+chroma_db/
+data/documents/*
+data/registry.json
+data/registry.tmp
+data/server.*.log
+!data/documents/.gitkeep

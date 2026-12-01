@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa"><title>FileLens — Ask your documents</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="FileLens home"><span class="brand-mark">F</span><span>FileLens</span></a>
+      <button id="newChat" class="new-chat"><span>＋</span> New conversation</button>
+      <div class="side-heading"><span>Your library</span><button id="addFiles" class="icon-button" aria-label="Upload documents">＋</button></div>
+      <div id="documentList" class="document-list"></div>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span id="statusDot" class="status-dot"></span><div><strong id="statusTitle">Checking local models</strong><small id="statusDetail">Ollama status</small></div></div>
+        <button id="settingsButton" class="settings-button">⚙ <span>Model settings</span><span class="chevron">›</span></button>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">F</span> FileLens</div><div class="topbar-label"><span class="tiny-dot"></span> Private &amp; local</div><button id="clearChat" class="clear-button" hidden>Clear conversation</button></header>
+      <section class="workspace">
+        <div id="welcome" class="welcome">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PRIVATE DOCUMENT ASSISTANT</div>
+          <h1>Make sense of<br><span>what you know.</span></h1>
+          <p class="welcome-copy">Bring your documents together. Ask a question and get a clear answer with sources you can trust.</p>
+          <div class="upload-card" id="dropZone">
+            <div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg></div>
+            <strong>Drop your files here</strong><span>PDF, DOCX, or TXT · up to 40 MB per upload</span>
+            <button id="browseFiles" class="browse-button">Browse files <span>↗</span></button>
+            <input id="fileInput" type="file" accept=".pdf,.docx,.txt" multiple hidden>
+          </div>
+          <div class="suggestion-row"><span>Try asking</span><button class="suggestion">What are the key takeaways?</button><button class="suggestion">Summarize this document</button></div>
+        </div>
+        <div id="chat" class="chat" hidden><div id="messages" class="messages"></div></div>
+        <div id="composer" class="composer-wrap"><form id="chatForm" class="composer"><textarea id="question" rows="1" placeholder="Ask anything about your documents…" aria-label="Your question"></textarea><button id="sendButton" type="submit" aria-label="Send question">↑</button></form><div class="composer-hint">Answers are generated locally from your indexed documents.</div></div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="settingsDialog" class="settings-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div class="dialog-icon">◈</div><p class="eyebrow">LOCAL MODEL STATUS</p><h2>Your AI stays on this device.</h2><p class="dialog-copy">FileLens uses Ollama running locally. Your files and questions are not sent to a cloud AI service.</p><div id="modelDetails" class="model-details"></div><button id="refreshModels" class="browse-button">Refresh status</button></dialog>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
